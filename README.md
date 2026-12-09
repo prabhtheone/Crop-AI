@@ -7,6 +7,23 @@ A two-stage image-classification project built with TensorFlow/Keras:
 
 Quality grading is currently available for Guava only. The repository does not contain the later proposed 18-class multi-crop quality model.
 
+## Inference architecture
+
+The CLI and notebook use the same prediction function. The quality model is loaded only for a Guava result at or above the configured 50% threshold.
+
+```mermaid
+flowchart TD
+    A[Input image] --> B[Validate image and crop model]
+    B --> C[Resize to 224 × 224]
+    C --> D[EfficientNetB0 crop classifier]
+    D --> E{Top class is Guava and confidence ≥ 50%?}
+    E -- No --> F[Return crop and confidence]
+    E -- Yes --> G[Load Guava quality model]
+    G --> H[Predict A / B / C / Reject]
+    H --> I[Return crop and quality results]
+```
+
+
 ## Models
 
 | Model | Architecture | Classes | Reported result |
